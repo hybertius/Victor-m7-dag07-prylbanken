@@ -1,5 +1,6 @@
 // Dag 6 · Låna-knappen skickar prylen uppåt. (Favorit från dag 3.): kortet får veta om det är favorit och en funktion att anropa vid klick.
-import type { Lan, LanAction, Pryl } from "../types.ts";
+import { useLan } from "../context/LanContext.tsx";
+import type { Pryl } from "../types.ts";
 import { formatPris } from "../utils/format.ts";
 import StatusBadge from "./StatusBadge.tsx";
 import Button from "./Button.tsx";
@@ -14,10 +15,7 @@ type PrylKortProps = {
 
 export default function PrylKort({ pryl, favorit, onToggleFavorit }: PrylKortProps) {
   // Steg 4 · Kortet hämtar själv det det behöver från context. Inga props som bara går vidare.
-  // UPPGIFT: byt de två raderna nedan mot: const { lan, dispatch } = useLan();
-  //          och räkna ut lanad: lan.some((l) => l.pryl.id === pryl.id)
-  const lan: Lan[] = [];
-  const dispatch = (action: LanAction) => void action;
+  const { lan, dispatch } = useLan();
   const lanad = lan.some((l) => l.pryl.id === pryl.id);
 
   return (
